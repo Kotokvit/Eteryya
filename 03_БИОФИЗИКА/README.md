@@ -18,6 +18,7 @@
 
 - [`cryovorus_tissue_contact.md`](cryovorus_tissue_contact.md)
 - [`phi_splice_bone.md`](phi_splice_bone.md)
+- [`КАРТОЧКИ_ПОЛЕВЫХ_ПАЙКОВ_И_ХИМИЯ_РАЦИОНОВ.md`](КАРТОЧКИ_ПОЛЕВЫХ_ПАЙКОВ_И_ХИМИЯ_РАЦИОНОВ.md) (`field_rations_calculations.py`)
 
 ## Описание
 
