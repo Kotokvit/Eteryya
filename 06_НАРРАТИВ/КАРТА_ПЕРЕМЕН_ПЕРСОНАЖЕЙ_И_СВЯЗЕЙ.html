@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сфера Предела (Этерия) — Карта перемен персонажей и причинно-следственные связи</title>
+  <style>
+    :root {
+      --bg: #0f1217;
+      --surface: #171c24;
+      --surface-2: #1f2631;
+      --border: #2c3545;
+      --text: #e6ebf2;
+      --muted: #9aa6b8;
+      --accent: #60a5fa;
+      --gold: #f59e0b;
+      --red: #ef4444;
+      --green: #10b981;
+      --purple: #a78bfa;
+      --cyan: #22d3ee;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      min-height: 100vh;
+    }
+    nav {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 1.25rem 1rem;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    nav h2 {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 1.1rem 0 0.45rem;
+    }
+    nav a {
+      display: block;
+      color: var(--text);
+      text-decoration: none;
+      padding: 0.32rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      transition: background 0.15s;
+    }
+    nav a:hover { background: var(--surface-2); color: var(--accent); }
+    main {
+      padding: 2rem 2.5rem 4rem;
+      max-width: 1120px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.25rem;
+      margin-bottom: 2rem;
+    }
+    header h1 { margin: 0 0 0.4rem; font-size: 1.85rem; }
+    header p { margin: 0; color: var(--muted); }
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.9rem;
+    }
+    .pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.22rem 0.75rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #08111e;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    section { margin-bottom: 2.5rem; }
+    section > h2 {
+      font-size: 1.35rem;
+      border-left: 4px solid var(--accent);
+      padding-left: 0.75rem;
+      margin-bottom: 1.1rem;
+    }
+    article.char-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 1.35rem;
+    }
+    .char-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.7rem;
+      margin-bottom: 0.9rem;
+    }
+    .char-head h3 { margin: 0; font-size: 1.22rem; }
+    .role-badge {
+      font-size: 0.78rem;
+      padding: 0.18rem 0.6rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .role-main { background: rgba(96, 165, 250, 0.16); color: var(--accent); border: 1px solid rgba(96, 165, 250, 0.4); }
+    .role-power { background: rgba(245, 158, 11, 0.15); color: var(--gold); border: 1px solid rgba(245, 158, 11, 0.4); }
+    .role-sys { background: rgba(167, 139, 250, 0.16); color: var(--purple); border: 1px solid rgba(167, 139, 250, 0.4); }
+    .role-obs { background: rgba(16, 185, 129, 0.15); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.4); }
+
+    .before-after {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    .ba-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+    }
+    .ba-box strong { display: block; font-size: 0.8rem; text-transform: uppercase; color: var(--muted); margin-bottom: 0.25rem; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+    }
+    .block-label {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--cyan);
+      margin: 0.7rem 0 0.25rem;
+      font-weight: 600;
+    }
+    ul.events { margin: 0.25rem 0 0.7rem; padding-left: 1.2rem; }
+    ul.events li { margin-bottom: 0.25rem; }
+    .hypo {
+      background: rgba(167, 139, 250, 0.08);
+      border-left: 3px solid var(--purple);
+      padding: 0.55rem 0.85rem;
+      border-radius: 0 6px 6px 0;
+      margin-top: 0.7rem;
+      font-size: 0.94rem;
+    }
+    details {
+      margin-top: 0.6rem;
+      background: var(--surface-2);
+      border-radius: 8px;
+      padding: 0.45rem 0.8rem;
+      border: 1px solid var(--border);
+    }
+    summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; color: var(--accent); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.6rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 0.65rem 0.8rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+      font-size: 0.9rem;
+    }
+    th { background: var(--surface-2); color: var(--muted); font-size: 0.8rem; text-transform: uppercase; }
+    .ponr {
+      background: rgba(239, 68, 68, 0.12);
+      border-left: 4px solid var(--red);
+      padding: 0.75rem 1rem;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 0.8rem;
+    }
+    @media (max-width: 900px) {
+      body { grid-template-columns: 1fr; }
+      nav { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+      .before-after, .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <strong>Навигация</strong>
+  <h2>Главные герои</h2>
+  <a href="#char-aleksey">Алексей (Патч-01)</a>
+  <a href="#char-ray">Рэй Вэнс (Наследник-00 / Мясник)</a>
+  <a href="#char-martha">Марта Вэнс (Теневая Сеть)</a>
+  <a href="#char-veniamin">Вениамин / Вельямин Ард’Эш</a>
+  <a href="#char-olga">Ольга / Иллира (Железная Леди)</a>
+  <a href="#char-voda">Старик Вода (Инженер И-3)</a>
+
+  <h2>Силы, узлы и антагонисты</h2>
+  <a href="#char-ortis">Ортис Навес (И-3 / Мнемар)</a>
+  <a href="#char-uksus">Уксус (Риппердок)</a>
+  <a href="#char-vint">Винт (Гоблин-инженер)</a>
+  <a href="#char-krass">Красс и Рыжий («Ржавые»)</a>
+  <a href="#char-broker">Журналист (Брокер Шума) + Изи</a>
+  <a href="#char-aelira">Аэлира (Архитектор Векселя)</a>
+  <a href="#char-seraphim">Брат Серафим и Кайден</a>
+  <a href="#char-krona">Крона и Диабло (#3)</a>
+
+  <h2>Наблюдатели и фокус мира</h2>
+  <a href="#char-norwood">Норвуд Фрейзер (И-3)</a>
+  <a href="#char-station2">Станция 2 (Торг, Терен, Илаен, Кайр)</a>
+  <a href="#char-aelin">Аэлин и Бабка Рэя (Матриарх)</a>
+
+  <h2>Анализ и планирование</h2>
+  <a href="#causality">Причинно-следственные связи</a>
+  <a href="#ponr">Точки невозврата</a>
+  <a href="#recommendations">Пробелы и вектор продолжения</a>
+</nav>
+
+<main>
+  <header>
+    <h1>«Сфера Предела» — Карта перемен и причинно-следственных связей</h1>
+    <p>Аналитический срез по всему написанному корпусу: <strong>Том 1</strong> (главы 1–50) и <strong>Том 2</strong> (Пролог, главы 1–7, параллельная ветка 6.1, Интерлюдия).</p>
+    <div class="meta-bar">
+      <span class="pill">Том 1: 50 глав (T-0 и ретроспективы T-24…T-16)</span>
+      <span class="pill">Том 2: Пролог + Гл. 0–7 + 6.1 (T-40 → T-23)</span>
+      <span class="pill">17 профилей персонажей</span>
+      <span class="pill">Все выводы строго по тексту</span>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="filterRole('all', this)">Все персонажи</button>
+    <button class="tab-btn" onclick="filterRole('main', this)">Главные герои</button>
+    <button class="tab-btn" onclick="filterRole('power', this)">Узлы власти и криминал</button>
+    <button class="tab-btn" onclick="filterRole('sys', this)">Системные сущности</button>
+    <button class="tab-btn" onclick="filterRole('obs', this)">Наблюдатели мира</button>
+  </div>
+
+  <!-- ===================== ГЛАВНЫЕ ГЕРОИ ===================== -->
+  <section id="sec-main">
+    <h2>1. Главные персонажи и драйверы сюжета</h2>
+
+    <article class="char-card" id="char-aleksey" data-role="main">
+      <div class="char-head">
+        <h3>Алексей (Патч-01)</h3>
+        <span class="role-badge role-main">Главный герой линии T-0 (Том 1: гл. 1–26, 47–49)</span>
+      </div>
+      <div class="before-after">
+        <div class="ba-box">
+          <strong>До (Одесса, 2023 / T-0)</strong>
+          18-летний парень с тетрадкой в клетку в Одессе, живущий в иллюзии «обычной земной жизни» рядом с Дядей Веней и приёмной матерью. Фоновая проводимость $\sigma_e = 1.5$.
+        </div>
+        <div class="ba-box">
+          <strong>После (Этерия, гл. 25–26, 48–49)</strong>
+          Осознанный «Патч-01» (зачатый Архитекторами Неба в T-18), прошедший силовой пробой ценой 19.15 Мт и CNED $\times 5.0$; знает своё происхождение, цену транзита и механизм Манаса/Абсолюта.
+        </div>
+      </div>
+      <div class="block-label">Начальное состояние</div>
+      <p>Недоумевающий наблюдатель, привязанный к Одессе и Дяде Вене (гл. 1–3). Скрытая внутри Драконья матрица (Root-DNA) защищает его от гибели, но незаметно выжигает ресурс, а сам он воспринимает мир через земную бытовую логику.</p>
+      <div class="block-label">Ключевые события (Том 1)</div>
+      <ul class="events">
+        <li><strong>Гл. 1–3:</strong> Одесса (весна 2023), договор на время, сдвиг через флешку Вени — внеоконный силовой пробой в штрек 17-Б Сектора 4 к Старику Воде.</li>
+        <li><strong>Гл. 9–15:</strong> Столкновение с экономикой Этерии («категория D», первый трейд на поверхности, Яма, встреча с Рэем, Уксусом и Мартой).</li>
+        <li><strong>Гл. 22–26:</strong> Синдром отрицательной энтропии, декомпрессия и тензорный отказ — выход на пределы системы и фиксация Диабло.</li>
+        <li><strong>Гл. 47–49:</strong> Раскрытие правды: Алексей — не биологический сын одесской матери, а «Патч-01» Архитекторов Неба (T-18), выведенный на Землю в возрасте 2 циклов через линзу $M_1/M_2$ и возвращённый в T-0.</li>
+      </ul>
+      <div class="grid-2">
+        <div>
+          <div class="block-label">Внутренние изменения</div>
+          <p>От растерянности и «одесского» скепсиса к принятию себя как системного патча; осознание, что время — платная величина, а тело — носитель чужого инженерного решения (CNED и лаг 0.6 с).</p>
+        </div>
+        <div>
+          <div class="block-label">Внешние изменения</div>
+          <p>Статус: чужак «категории D» → ключевой носитель Драконьей матрицы и «Патч-01», связанный со Стариком Водой, Рэем и Вениамином. Ускоренный биологический износ (визуальное старение ×5).</p>
+        </div>
+      </div>
+      <div class="block-label">Текущее состояние</div>
+      <p>В Томе 1 к гл. 49 раскрыта его полная онтологическая природа; в Томе 2 (T-24 → T-23) он ещё не вошёл в Этерию (его линия на Земле идёт параллельно в Одессе 1992/93–2023).</p>
+      <div class="hypo"><strong>Вектор развития (предположение):</strong> необходимость гомункула/стабилизации из-за выгорания сосуда и финальная встреча с линией Архитекторов (родителями) и Рэем в актуальном T-0.</div>
+    </article>
+
+    <article class="char-card" id="char-ray" data-role="main">
+      <div class="char-head">
+        <h3>Рэй Вэнс («Мелкий» / Наследник-00 / «Мясник»)</h3>
+        <span class="role-badge role-main">Протагонист линии Ямы и Секвестра (Т1: гл. 9–45; Т2: гл. 1–7)</span>
+      </div>
+      <div class="before-after">
+        <div class="ba-box">
+          <strong>До (T-24, 8 циклов)</strong>
+          Непризнанный бастард/наследник Дома Вэнс с аномальной проводимостью $\sigma_e = 10$, 45 см роста? (в гл. 30 Т1 — ювенил 8 циклов), скрываемый от реестров до «Секунды удара».
+        </div>
+        <div class="ba-box">
+          <strong>После (T-23 → T-20 → T-0)</strong>
+          «Мёртвый актив» (Force Close), переживший аннигиляцию Буфера с капсулой «Сейф-Био» внутри; хищный боец и «Мясник» Нижнего Города (к Т2 гл. 7), выросший до 18 циклов в Осаде Абресса (T-14) и вышедший на Сферу 6.
+        </div>
+      </div>
+      <div class="block-label">Ключевые события</div>
+      <ul class="events">
+        <li><strong>Т1 гл. 28–31 / Т2 гл. 1:</strong> «Секвестр» и «Секунда удара» (T-24) — Force Close, побег из Белого Замка с ректально загруженной капсулой «Сейф-Био» (ARCH-HSM-v1.0).</li>
+        <li><strong>Т1 гл. 32–35 / Т2 гл. 2–3:</strong> Провал в коллектор D-17 Ямы («Мусорщик»), симбиоз с Мартой, выживание при платиновом голоде.</li>
+        <li><strong>Т2 гл. 5–7:</strong> Переход в «Мясника» — Рэй режет бойцов/счетоводов на Причальной и ломает расчёты Красса, становясь силовым аргументом Марты.</li>
+        <li><strong>Т1 гл. 41–43 (T-21 → T-20):</strong> Приобретение симбионта «Шнур» (гл. 31/41), участие в контрабанде ювенилов из Сектора Зеркал с Мартой и Ортисом.</li>
+        <li><strong>Т1 гл. 9–15 (T-0):</strong> Работа в паре с Алексеем и Мартой в Яме/Хабе уже без «Шнура» (погибшего в T-14) и без пальца.</li>
+      </ul>
+      <div class="grid-2">
+        <div>
+          <div class="block-label">Внутренние изменения</div>
+          <p>От страха и выживания «битого файла» к холодной, прагматичной жестокости («Мясник»): тело и боль — просто валюта, а Сейф-Био внутри требует постоянной фиксации.</p>
+        </div>
+        <div>
+          <div class="block-label">Внешние изменения</div>
+          <p>Делистинг из Дома Вэнс → наёмник/силовик Ямы → впереди (T-14) потеря «Шнура» на Осаде Абресса и пробуждение Сферы 6 (Формы).</p>
+        </div>
+      </div>
+      <div class="hypo"><strong>Вектор развития (предположение):</strong> в ближайших главах Тома 2 (T-23 → T-21) — получение симбионта «Шнур» и вскрытие конфликта с бабкой Реей и Крассом.</div>
+    </article>
+
+    <article class="char-card" id="char-martha" data-role="main">
+      <div class="char-head">
+        <h3>Марта Вэнс (Теневая Сеть)</h3>
+        <span class="role-badge role-main">Архитектор подполья Ямы (Т1: гл. 15–46; Т2: гл. 1–7)</span>
+      </div>
+      <div class="before-after">
+        <div class="ba-box">
+          <strong>До (T-24, 10–11 циклов)</strong>
+          Девочка 125 см у доски менялы, просчитывающая курс «серяка» и собирающая осколки информации в обваливающемся Нижнем Городе.
+        </div>
+        <div class="ba-box">
+          <strong>После (T-23 → T-20 → T-0)</strong>
+          Глава Теневой Сети Ямы (Сфера 5): под её управлением кузница-штаб, 12 Юниц из Буфера, курьеры, сифоны, а «Портовый листок» и Рэй становятся её инструментами давления на Дом Вэнс и Красса.
+        </div>
+      </div>
+      <div class="block-label">Ключевые события</div>
+      <ul class="events">
+        <li><strong>Т2 гл. 1–3:</strong> Фиксация краха Буфера на доске менялы; первые союзы с Рэем и Винтом на фоне эпохи подделок.</li>
+        <li><strong>Т2 гл. 5–7 / Т1 гл. 34–35:</strong> Использование утечки Журналиста для обрушения расчётной конторы «Причальная-7», превращение паутины сирот в финансовую пирамиду низов и штаб в кузнице.</li>
+        <li><strong>Т1 гл. 42–43:</strong> Переход на Сферу 5; политические торги с Ортисом Навесом и Вельямином Ард’Эшем (транзит 11 ювенильных единиц).</li>
+      </ul>
+      <div class="grid-2">
+        <div>
+          <div class="block-label">Внутренние изменения</div>
+          <p>От уличного счетовода-выживальщика к холодному системному оператору, который держит в голове 23+ человеческие жизни как актив и баланс долгов.</p>
+        </div>
+        <div>
+          <div class="block-label">Внешние изменения</div>
+          <p>Владеет закрытым контуром Нижнего Города (кузница, Юницы, связь с Винтом и Уксусом), открыто конфликтует с Крассом и «Ржавыми».</p>
+        </div>
+      </div>
+      <div class="hypo"><strong>Вектор развития (предположение):</strong> столкновение с «силовым ответом» Красса (6 тяжёлых бойцов из Свинца) и превращение Ямы в автономную теневую биржу к T-22.</div>
+    </article>
+
+    <article class="char-card" id="char-veniamin" data-role="main">
+      <div class="char-head">
+        <h3>Вениамин («Дядя Веня» / Вельямин Ард’Эш)</h3>
+        <span class="role-badge role-main">Мост двух миров: Одесса ↔ Этерия (Т1: гл. 1, 42, 48–49; Т2: гл. 2)</span>
+      </div>
+      <div class="before-after">
+        <div class="ba-box">
+          <strong>Прошлое по личной оси (Вельямин Ард’Эш)</strong>
+          Изгнанник клана Ард’Эш (Сфера 7+, идентификатор «Архив»), гибрид Вампир + Мнемар (КПД 89%), наставник Ортиса Навеса, связанный с теневой линией Одессы/ЧМП (1986 → 1992/93).
+        </div>
+        <div class="ba-box">
+          <strong>Настоящее T-0 (Дядя Веня)</strong>
+          Одесский контрабандист/«демон-импортёр $\varphi$-сплава», передавший Алексею флешку-детонатор ($\theta = \pi\times 10^{-10}$) и фактически запустивший его внеоконный возврат в Этерию.
+        </div>
+      </div>
+      <div class="block-label">Ключевые события</div>
+      <ul class="events">
+        <li><strong>Т1 гл. 1–2 / 48:</strong> Появление в Одессе как Дяди Вени, введение Алексея в «теорему распада» под видом одесской житейской мудрости и передача флешки.</li>
+        <li><strong>Т1 гл. 42 (T-20) / Т2 гл. 2:</strong> Раскрытие связи с кланом Ард’Эш, Мнемарами (КПД 89%) и параллель в Одессе 1992/93 (коммуналка на Фонтане, сберкнижки).</li>
+        <li><strong>Т1 гл. 49:</strong> Показана его роль до изгнания рядом с Архитекторами Неба и линзами $M_1/M_2$.</li>
+      </ul>
+      <div class="hypo"><strong>Вектор развития (предположение):</strong> в Томе 2 остаётся тенью/посредником (Одесса ↔ Ард’Эш), пока не раскроется узел 1986 года (ЧМП/Греция) и любовно-политический конфликт с бабкой Рэя через Ортиса.</div>
+    </article>
+
+    <article class="char-card" id="char-olga" data-role="main">
+      <div class="char-head">
+        <h3>Ольга / Принцесса Иллира («Княгиня» / «Железная Леди»)</h3>
+        <span class="role-badge role-main">Брандмауэр Севера (Т1: гл. 27, 37–41)</span>
+      </div>
+      <div class="before-after">
+        <div class="ba-box">
+          <strong>До (Земля → T-24/T-22)</strong>
+          Бывшая Императрица Земли; после гибели эльфийской принцессы Иллиры инсталлирована Кроной как «офлайн-патч» в мёртвое эльфийское тело для брачного контракта в Северной Конфедерации (Асбест-3).
+        </div>
+        <div class="ba-box">
+          <strong>После (T-22 → T-21)</strong>
+          «Княгиня» / «Железная Леди Севера», управляющая Алгоритмом Дефолта и термодинамическим подлогом в Асбесте-3 (лаг 0.3 с при нагрузке 1.0×).
+        </div>
+      </div>
+      <div class="block-label">Ключевые события</div>
+      <ul class="events">
+        <li><strong>Т1 гл. 37–38:</strong> Прибытие Иллиры в Асбест-3 к Тариэлю (250 циклов); инсталляция Ольги в мёртвый дипломатический актив.</li>
+        <li><strong>Т1 гл. 39–40:</strong> Принятие титула «Княгини»/«Железной Леди», запуск алгоритма дефолта и термодинамического подлога Севера.</li>
+        <li><strong>Т1 гл. 27, 41:</strong> Удержание «платинового вакуума» Севера на уровне декомпрессии.</li>
+      </ul>
+      <div class="hypo"><strong>Вектор развития (предположение):</strong> в Томе 2 (T-22) должна состояться её ранняя точка пробуждения как ответ системы на Force Close Рэя (Hardware Lag = 2 цикла).</div>
+    </article>
+
+    <article class="char-card" id="char-voda" data-role="main">
+      <div class="char-head">
+        <h3>Старик Вода (экс-Ведущий Инженер И-3)</h3>
+        <span class="role-badge role-main">Наставник и хранитель памяти штрека 17-Б (Т1: гл. 2–4, 26, 47, 50; Т2: Пролог, гл. 1)</span>
+      </div>
+      <div class="before-after">
+        <div class="ba-box">
+          <strong>До (T-40 → T-19, Т2 Пролог)</strong>
+          Ведущий Инженер Инквестората И-3 в обсерватории на -240 м (имя стёрто), проводивший расчёты и эксперимент «Теоремы распада» перед Триадой.
+        </div>
+        <div class="ba-box">
+          <strong>После (T-0, гл. 3–4, 49)</strong>
+          Полулегендарный «Старик Вода» на глубине -1800 м (штрек 17-Б Сектора 4), принимающий упавшего Алексея и передающий ему «камешек» — точку опоры для выживания.
+        </div>
+      </div>
+      <div class="hypo"><strong>Вектор развития (предположение):</strong> закрытие пробела между экспериментом T-19 (гл. 47 / Пролог Т2) и его уходом в штрек 17-Б.</div>
+    </article>
+  </section>
+
+  <!-- ===================== УЗЛЫ ВЛАСТИ И КРИМИНАЛ ===================== -->
+  <section id="sec-power">
+    <h2>2. Ключевые антагонисты, брокеры и узлы системы</h2>
+
+    <article class="char-card" id="char-ortis" data-role="power">
+      <div class="char-head">
+        <h3>Ортис Навес</h3>
+        <span class="role-badge role-power">И-3 / Путь Мнемар, ученик Вельямина (Т1: гл. 18, 20, 31, 41, 43)</span>
+      </div>
+      <div class="before-after">
+        <div class="ba-box"><strong>До</strong>Системный оперативник И-3 в стерильном Абрессе (гл. 18–20).</div>
+        <div class="ba-box"><strong>После</strong>Игрок на стыке Мнемаров и подполья Ямы (транзит ювенилов с Мартой и Рэем в T-20, контакт с Вельямином Ард’Эшем).</div>
+      </div>
+      <div class="hypo"><strong>Вектор развития (предположение):</strong> раскрытие в Томе 2 линии его подчинения Вениамину/Вельямину и скрытого конфликта с бабкой Рэя.</div>
+    </article>
+
+    <article class="char-card" id="char-uksus" data-role="power">
+      <div class="char-head">
+        <h3>Уксус</h3>
+        <span class="role-badge role-power">Риппердок / хирург Ямы (Т1: гл. 13–15, 42, 46; Т2: гл. 2–7)</span>
+      </div>
+      <div class="before-after">
+        <div class="ba-box"><strong>До</strong>Подпольный хирург Нижнего Города, знающий цену биологии, газа и $\varphi$-заражения (Т2 гл. 2, 4).</div>
+        <div class="ba-box"><strong>После</strong>Ключевой технический «мясник-доктор» на стороне Марты/Рэя в Т2 гл. 7; в Т1 (T-0) — человек, отрубающий палец Рэю.</div>
+      </div>
+      <div class="hypo"><strong>Вектор развития (предположение):</strong> медицинско-хирургическое обеспечение Рэя (включая Сейф-Био и имплант «Шнура») и переход к жёсткому расчёту в будущем.</div>
+    </article>
+
+    <article class="char-card" id="char-vint" data-role="power">
+      <div class="char-head">
+        <h3>Винт</h3>
+        <span class="role-badge role-power">Гоблин-инженер Зелёного Сектора, ~40 циклов, $\sigma_e = 4.0$ (Т1: гл. 11, 32, 45; Т2: гл. 3–7)</span>
+      </div>
+      <div class="before-after">
+        <div class="ba-box"><strong>До</strong>Тоннельный техник у тигля в «эпоху подделок» (Т2 гл. 3), чувствующий $\mathrm{CH}_4/\mathrm{H}_2\mathrm{S}$ и фальшивые отливки.</div>
+        <div class="ba-box"><strong>После</strong>Инженерный узел Марты, обеспечивающий ремонт, поддельные схемы и обход систем (Т2 гл. 6.1–7, Т1 гл. 11).</div>
+      </div>
+    </article>
+
+    <article class="char-card" id="char-krass" data-role="power">
+      <div class="char-head">
+        <h3>Красс и Рыжий («Ржавые»)</h3>
+        <span class="role-badge role-power">Силовой синдикат Нижнего Города / Свинца (Т1: гл. 10, 32–34; Т2: гл. 3–7)</span>
+      </div>
+      <div class="before-after">
+        <div class="ba-box"><strong>До</strong>Ростовщик на Свинце (Сфера 2 — Давление, сера на цепи) и «Ржавые» с $\chi$-проволокой в лице (Рыжий), диктующие ультиматумы кузнице.</div>
+        <div class="ba-box"><strong>После</strong>В Т2 гл. 7 после провала на «Причальной-7» Красс поднимает шестерых тяжёлых на охоту за «Мясником» (Рэем); в Т1 гл. 33–34 — жёсткое столкновение вплоть до яда и гибели.</div>
+      </div>
+    </article>
+
+    <article class="char-card" id="char-broker" data-role="power">
+      <div class="char-head">
+        <h3>Журналист (Брокер Шума) и Изи</h3>
+        <span class="role-badge role-power">Информационный контур / 18.7 Гц (Т1: гл. 29–31; Т2: Интерлюдия, гл. 5)</span>
+      </div>
+      <div class="before-after">
+        <div class="ba-box"><strong>До</strong>Анонимный печатник 35 лет в каморке за Причалом №7 с отрезанным имперским кабелем под полом (Т2 гл. 5).</div>
+        <div class="ba-box"><strong>После</strong>Осознанный Брокер Шума: одной строчкой в «Портовом листке» валит контору «Причальная-7» быстрее бомбы, переводя слух в твёрдую валюту (Т1 гл. 31).</div>
+      </div>
+    </article>
+
+    <article class="char-card" id="char-aelira" data-role="power">
+      <div class="char-head">
+        <h3>Аэлира</h3>
+        <span class="role-badge role-power">Экономический архитектор / POV «Вексель» (Т1: гл. 37–38; Т2: гл. 1, 6)</span>
+      </div>
+      <div class="before-after">
+        <div class="ba-box"><strong>До</strong>Скрытый кукловод макроэкономики и вексельных потоков в T-24 → T-21.</div>
+        <div class="ba-box"><strong>После</strong>Перепроектирует долговые контуры на фоне платинового голода и обвала Буфера; иллюстрирует принцип «архитектор — взаимное незнание».</div>
+      </div>
+    </article>
+
+    <article class="char-card" id="char-seraphim" data-role="power">
+      <div class="char-head">
+        <h3>Брат Серафим и Кайден</h3>
+        <span class="role-badge role-power">Церковь / Хрустальные Пики / Колизей «Разлом» (Т1: гл. 31, 35, 41; Т2: гл. 1–3)</span>
+      </div>
+      <div class="before-after">
+        <div class="ba-box"><strong>До</strong>Кайден — Серафим 3-го ранга ($\Omega$-стазис); его послушник — носитель Сферы 3 (Поток) в Ордене.</div>
+        <div class="ba-box"><strong>После</strong>Брат Серафим бежит из Хрустальных Пиков после раскола Церкви и уходит в боевой андеграунд («Разлом») как независимый силовой фактор.</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== СИСТЕМНЫЕ СУЩНОСТИ ===================== -->
+  <section id="sec-sys">
+    <h2>3. Системные и первородные сущности</h2>
+
+    <article class="char-card" id="char-krona" data-role="sys">
+      <div class="char-head">
+        <h3>Крона и Первородный Диабло (#3)</h3>
+        <span class="role-badge role-sys">ОС Уроборос / Якорь Бездны (Т1: гл. 26, 49–50; Т2: Пролог, гл. 1)</span>
+      </div>
+      <p><strong>Крона</strong> действует как инфраструктура/системный администратор мира: фиксирует онтологический пролом от Force Close Рэя (T-24) и загружает Ольгу в тело Иллиры (Hardware Lag = 2 цикла, T-22). <strong>Диабло</strong> (#3 из Семи Первородных) выводится из стазиса при «Тензорном отказе» (Т1 гл. 26) как якорь Проективного Моста и хранитель Намикрона.</p>
+    </article>
+  </section>
+
+  <!-- ===================== НАБЛЮДАТЕЛИ МИРА ===================== -->
+  <section id="sec-obs">
+    <h2>4. Наблюдатели мира и срезы социума</h2>
+
+    <article class="char-card" id="char-norwood" data-role="obs">
+      <div class="char-head">
+        <h3>Норвуд Фрейзер</h3>
+        <span class="role-badge role-obs">Клерк / техник И-3, 45 циклов (Т1: гл. 30; Т2: гл. 1, 4)</span>
+      </div>
+      <p>На посте D-17 (-53 м) дремлет на смене, нарушая протокол (Т1 гл. 30), а в Т2 гл. 4 становится глазами бюрократии «Кабалы» на стыке послов Золотого Солнца и Северной Конфедерации. Через него показан «невидимый» распад империи в бумагах.</p>
+    </article>
+
+    <article class="char-card" id="char-station2" data-role="obs">
+      <div class="char-head">
+        <h3>Наблюдатели Станции 2 и кордона (Торг, Терен, Илаен, Кайр)</h3>
+        <span class="role-badge role-obs">Панорама планеты (Т2: гл. 6 «Станция Второй Ступени»)</span>
+      </div>
+      <p>Путевой механик Горного Клана <strong>Торг</strong>, хозяин харчевни <strong>Терен</strong>, эльф-дозорный Сферы 5 <strong>Илаен</strong> и патрульный Севера <strong>Кайр</strong> (Асбест-3, $-60.1^\circ\text{C}$) показывают реальную цену кризиса после обвала «Причальной-7»: уценка вэнсовского серяка на треть (7:1), скачок порошка фредерита к 220 серебряным, таможенные поборы и межрасовое трение.</p>
+    </article>
+
+    <article class="char-card" id="char-aelin" data-role="obs">
+      <div class="char-head">
+        <h3>Аэлин и Бабка Рэя (Матриарх / Аудитор Вэнс)</h3>
+        <span class="role-badge role-obs">Граничные фигуры (Т1: гл. 15, 22, 46; Т2: гл. 4 и арка T24→T22)</span>
+      </div>
+      <p><strong>Аэлин</strong> в гл. 46 (T-19, Озеро Отражений) — фокальный срез криогенной границы мира. <strong>Бабка Рэя (Матриарх Вэнс)</strong> — архи-фигура Дома Вэнс (в ветви Ассасина, близка к Абсолюту), держащая жесткий контроль в T-24 («Кабала») и завязанная на треугольник с Ортисом и Вениамином.</p>
+    </article>
+  </section>
+
+  <!-- ===================== ПРИЧИННО-СЛЕДСТВЕННЫЕ СВЯЗИ ===================== -->
+  <section id="causality">
+    <h2>5. Сеть причинно-следственных связей</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Событие (Триггер)</th>
+          <th>Реакция персонажа</th>
+          <th>Внутреннее/внешнее изменение</th>
+          <th>Влияние на других и новые конфликты</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Компиляция «Намикрона» (T-21) и зачатие Патча-01 (T-18)</strong><br><small>Т1 гл. 48–49</small></td>
+          <td>Архитекторы Неба и Вельямин запускают обход Архисферы через $M_1/M_2$; Дядя Веня вывозит Алексея в Одессу.</td>
+          <td>Алексей растёт с Драконьей матрицей внутри, теряя ресурс сосуда; Вельямин уходит в тень контрабандиста Одессы.</td>
+          <td>Запускается отложенная бомба для T-0 (2023): дефицит 11 лет до окна 2034 заставляет сжечь флешку Вени.</td>
+        </tr>
+        <tr>
+          <td><strong>2. Секвестр X-0 и Force Close Рэя (T-24)</strong><br><small>Т1 гл. 28–31; Т2 гл. 1</small></td>
+          <td>Рэй глотает/прячет Сейф-Био (ARCH-HSM-v1.0) и бежит в Нижний Город; Норвуд просыпает сигнал на посту D-17.</td>
+          <td>Рэй из наследника становится «мёртвым активом»; Крона фиксирует онтологический пролом в реестре.</td>
+          <td>Крона утилизирует тело убитой принцессы Иллиры → инсталляция Ольги в T-22; Марта получает живого «носителя ключа» и строит вокруг него сеть.</td>
+        </tr>
+        <tr>
+          <td><strong>3. Заметка в «Портовом листке» (T-23)</strong><br><small>Т2 гл. 5; Т1 гл. 31</small></td>
+          <td>Журналист (Брокер Шума) с подачи Изи и утечки пускает слух в тираж; Марта координирует панику в низах.</td>
+          <td>Журналист осознаёт цену слова выше пороха; Рэй режет охрану и закрепляет имя «Мясник».</td>
+          <td>Контора «Причальная-7» обваливается; серяк Вэнсов падает в цене даже на Станции 2 (+1200 м, Торг и Терен); Красс поднимает 6 бойцов на охоту за Рэем (Т2 гл. 7).</td>
+        </tr>
+        <tr>
+          <td><strong>4. Осада Абресса / «Аппаратная война» (T-14)</strong><br><small>Т1 гл. 41–43 + Манифест</small></td>
+          <td>Рэй в 18 циклов удерживает Сейф-Био силой Сферы 6 (Формы); симбионт «Шнур» гибнет.</td>
+          <td>Рэй теряет броню и палец (к T-0), но обретает контроль над структурной фиксацией материи.</td>
+          <td>Открывает дорогу к союзу Марты, Рэя и уже взрослого/изношенного Алексея в T-0.</td>
+        </tr>
+        <tr>
+          <td><strong>5. Внеоконный пробой флешкой Вени (T-0 / 2023)</strong><br><small>Т1 гл. 1–4, 26, 48</small></td>
+          <td>Алексей активирует флешку в Одессе; линзы $M_1/M_2$ прожигают пробой в 19.15 Мт; Старик Вода принимает его на -1800 м.</td>
+          <td>CNED $\times 5.0$, лаг 0.6 с; при «Тензорном отказе» (гл. 26) система будит Первородного Диабло (#3).</td>
+          <td>Вся локальная экономика и тени Буфера в T-0 сходятся на Патче-01 как на ключе к спасению ядра от форматирования Райдо.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===================== ТОЧКИ НЕВОЗВРАТА ===================== -->
+  <section id="ponr">
+    <h2>6. Точки невозврата</h2>
+    <div class="ponr"><strong>T-24 · Force Close Рэя и кража Сейф-Био (Т1 гл. 28 / Т2 гл. 1):</strong> пути назад в легальную иерархию Дома Вэнс нет; с этого момента Рэй и Марта существуют только в теневой экономике.</div>
+    <div class="ponr"><strong>T-23 · Обвал «Причальной-7» и кровь «Мясника» (Т2 гл. 5–7):</strong> локальный конфликт в доках переходит в открытую войну на истребление с Крассом и в экономический шок на Левиафанном тракте.</div>
+    <div class="ponr"><strong>T-22 · Инсталляция Ольги в Иллиру (Т1 гл. 37–39):</strong> Земная императрица окончательно становится аппаратным «Брандмауэром Севера» в Асбесте-3.</div>
+    <div class="ponr"><strong>T-0 (2023) · Пробой в 19.15 Мт (Т1 гл. 1–3, 48):</strong> Алексей сжигает 10% мощности транзита о собственное тело — возврата к «обычному одесскому парню» больше нет.</div>
+  </section>
+
+  <!-- ===================== ПРОБЕЛЫ И РЕКОМЕНДАЦИИ ===================== -->
+  <section id="recommendations">
+    <h2>7. Пробелы текста и рекомендации для продолжения</h2>
+    <p><strong>Полнота корпуса:</strong> Том 1 доведён до гл. 50 (где значительная часть финала уходит в раскрытие T-24…T-16 и «Инертного»), а Том 2 — до Гл. 7 (включая параллельную ветку Гл. 6.1 «Термоден» и панорамную Гл. 6 «Станция Второй Ступени», метрика T-23).</p>
+    <ul>
+      <li><strong>Главная недостающая связка (Том 2):</strong> переход от событий <strong>T-23</strong> (война с Крассом в Гл. 7 и газовая ловушка/труп из арки <code>АРКА_СТАНОВЛЕНИЕ_МАРТЫ_И_РЭЯ_T24_T22.md</code>) к <strong>T-22</strong> (пробуждение Ольги/Иллиры) и далее к <strong>T-14 (Осада Абресса и гибель «Шнура»)</strong>.</li>
+      <li><strong>Склейка двух версий Главы 6:</strong> Глава 6 («Станция Второй Ступени») даёт панораму мира и экономики, а Глава 6.1 («Термоден») продолжает линию Марты/Рэя — при финальной сборке Тома 2 их удобно чередовать как «макро-срез планеты ↔ локальный удар в Яме».</li>
+      <li><strong>Финал линии Алексея (T-0):</strong> после раскрытия статуса «Патч-01» (Т1 гл. 48–49) в тексте остаётся незакрытым вопрос стабилизации его выгорающего сосуда (линия гомункула) и прямой стык с Бабкой Рэя / Ортисом / Вениамином.</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+function filterRole(role, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('article.char-card').forEach(card => {
+    card.style.display = (role === 'all' || card.dataset.role === role) ? 'block' : 'none';
+  });
+}
+</script>
+</body>
+</html>
